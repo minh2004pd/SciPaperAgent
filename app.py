@@ -2,12 +2,14 @@ import os
 import asyncio
 from agents.weather_agent import weather_agent
 from google.adk.agents import Agent
-from google.adk.models.lite_llm import LiteLlm # For multi-model support
+# from google.adk.models.lite_llm import LiteLlm # For multi-model support
 from google.adk.sessions import InMemorySessionService
 from google.adk.runners import Runner
 from google.genai import types # For creating message Content/Parts
 from utils.agent_call_utils import call_agent_async
 from dotenv import load_dotenv
+from agents.arxiv_agent import root_agent
+from utils.runner_utils import create_runner, create_session, call_agent_async, run_paper_qa_system
 load_dotenv()  # Load environment variables from .env file
 
 import warnings
@@ -23,29 +25,31 @@ APP_NAME = "weather_app"
 USER_ID = "user_1"
 SESSION_ID = "session_001"
 
-runner = Runner(
-    agent=weather_agent,
-    app_name=APP_NAME,
-    session_service=session_service,
-)   
-
-print(f"Runner created for agent '{runner.agent.name}'.")
-
-async def main():
-    # Ensure session exists before running the agent
-    await session_service.create_session(
-        app_name=APP_NAME,
-        user_id=USER_ID,
-        session_id=SESSION_ID,
-    )
-
-    query = "What's the weather like in Tokyo today?"
-    await call_agent_async(
-        query=query,
-        runner=runner,
-        user_id=USER_ID,
-        session_id=SESSION_ID,
-    )
-
-if __name__ == '__main__':
+async def main():  
+    """Example of how to use the utility functions."""  
+    # Method 1: Using the convenience function  
+    # response = await run_paper_qa_system("Find recent papers about quantum computing")  
+    # print(f"Response: {response}")  
+      
+    # Method 2: Using individual functions for more control  
+    runner = await create_runner()  
+    session_id = await create_session(runner, user_id="researcher")  
+      
+    questions = [  
+        "Giải thích về Qwen3-VL Technical Report",  
+        "Find papers about reinforcement learning in robotics"  
+    ]  
+      
+    for question in questions:  
+        response = await call_agent_async(  
+            runner=runner,  
+            user_id="researcher",  
+            session_id=session_id,  
+            query=question  
+        )  
+        # print(f"\nQ: {question}")  
+        # print(f"A: {response}")  
+  
+  
+if __name__ == "__main__":  
     asyncio.run(main())

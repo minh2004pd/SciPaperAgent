@@ -2,6 +2,8 @@ from typing import List, Dict, Any
 from services.milvus_handler import MilvusHandler
 from services.neo4j_handler import Neo4jHandler
 from services.google_handler import GoogleAIHandler
+from services.arxiv_fetcher import ArxivFetcher
+from models.arxiv_model import ArxivPaper
 
 class SearchService:
     def __init__(self):
@@ -10,6 +12,7 @@ class SearchService:
         self.google = GoogleAIHandler()
         self.milvus = MilvusHandler(google_handler=self.google)
         self.neo4j = Neo4jHandler()
+        self.arxiv = ArxivFetcher()
 
     def search(self, query: str, top_k: int = 5, alpha: float = 0.6) -> List[Dict[str, Any]]:
         """
@@ -23,7 +26,48 @@ class SearchService:
         search_results = self.milvus.search_similar(query, top_k=top_k, alpha=alpha)
         
         if not search_results:
-            return []
+            print(f"⚠️ Không tìm thấy kết quả trong DB cho '{query}'. Đang tìm kiếm trên Arxiv...")
+            # Fallback: Fetch from Arxiv
+            new_papers = self.arxiv.fetch_latest_papers(query)
+            
+            if not new_papers:
+                return []
+            
+            # Process and store new papers
+            formatted_results = []
+            for paper in new_papers:
+                # Check existence
+                if self.neo4j.check_paper_exists(paper.paper_id):
+                    continue
+                    
+                try:
+                    # Enrich
+                    print(f"   🧠 Đang phân tích ngữ nghĩa cho bài mới: {paper.title[:30]}...")
+                    knowledge = self.google.extract_knowledge(paper.title, paper.summary)
+                    
+                    # Store to Neo4j
+                    self.neo4j.save_enriched_paper(paper, knowledge)
+                    
+                    # Store to Milvus
+                    self.milvus.add_paper(paper)
+                    
+                    # Format for return
+                    formatted_results.append({
+                        "paper_id": paper.paper_id,
+                        "title": paper.title,
+                        "url": paper.pdf_url,
+                        "score": 1.0, # New paper, high relevance assumed for fallback
+                        "graph_context": {
+                            "summary": paper.summary,
+                            "concepts": knowledge.get('main_topics', []) + knowledge.get('technologies', []),
+                            "authors": paper.authors,
+                            "related_papers_titles": []
+                        }
+                    })
+                except Exception as e:
+                    print(f"❌ Lỗi khi xử lý bài mới {paper.paper_id}: {e}")
+            
+            return formatted_results
 
         # Extract paper IDs from Milvus results
         # Milvus returns a list of hits. Each hit has .entity.get() or similar depending on version.

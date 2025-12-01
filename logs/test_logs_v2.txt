@@ -1,0 +1,99 @@
+Agent name: weather_agent ------ Using model: gemini-2.5-flash
+
+>>> User Query: What are the latest developments in transformer architectures?
+📊 [BM25] Loaded stats: 38 docs, avgdl=188.03
+🔌 Kết nối Milvus tại localhost:19530...
+🏗️ Đang kiểm tra/tạo index...
+🔌 [Neo4j] Kết nối thành công.
+🔍 Searching for: 'latest developments in transformer architectures' (alpha=0.6)...
+🕸️ Fetching graph context for 5 papers...
+<<< Agent Response: Dưới đây là một số phát triển mới nhất trong kiến trúc transformer từ các bài báo khoa học gần đây:
+
+**1. Qwen3-VL Technical Report**
+*   **Tiêu đề:** Qwen3-VL Technical Report
+*   **Tác giả:** Mingkun Yang, Hang Zhang, Sibo Song và nhiều tác giả khác.
+*   **Abstract:** Bài báo giới thiệu Qwen3-VL, một mô hình ngôn ngữ thị giác (vision-language model) tiên tiến, đạt hiệu suất vượt trội trên nhiều điểm chuẩn đa phương thức. Nó hỗ trợ ngữ cảnh xen kẽ lên đến 256K token, tích hợp liền mạch văn bản, hình ảnh và video. Mô hình này bao gồm các biến thể dense và mixture-of-experts để cân bằng giữa độ trễ và chất lượng. Qwen3-VL cung cấp ba trụ cột cốt lõi: hiểu văn bản mạnh mẽ hơn, khả năng hiểu ngữ cảnh dài mạnh mẽ với cửa sổ 256K token cho cả văn bản và đầu vào đa phương thức xen kẽ, và khả năng suy luận đa phương thức tiên tiến trên các tác vụ hình ảnh đơn, đa hình ảnh và video. Về kiến trúc, bài báo giới thiệu ba nâng cấp chính: (i) MRoPE xen kẽ tăng cường để mô hình hóa không gian-thời gian mạnh mẽ hơn trên hình ảnh và video; (ii) tích hợp DeepStack, tận dụng hiệu quả các tính năng ViT đa cấp để thắt chặt liên kết thị giác-ngôn ngữ; và (iii) căn chỉnh thời gian dựa trên văn bản cho video, phát triển từ T-RoPE sang căn chỉnh dấu thời gian văn bản rõ ràng để định vị thời gian chính xác hơn.
+*   **URL:** https://arxiv.org/pdf/2511.21631v1
+*   **Ngày xuất bản:** (Gợi ý từ Paper ID: 2511 -> Tháng 11 năm 2025, có thể là bản nháp/pre-print)
+*   **Graph Context:** Các khái niệm liên quan bao gồm ViT, T-RoPE, Interleaved-MRoPE, Text-based time alignment, DeepStack, Mixture-of-Experts (MoE), Qwen3-VL, Học đa phương thức (Multimodal Learning), Thị giác máy tính (Computer Vision), Mô hình hóa thị giác-ngôn ngữ (Vision-Language Modeling), Xử lý ngôn ngữ tự nhiên (Natural Language Processing).
+
+**2. Active Learning for GCN-based Action Recognition**
+*   **Tiêu đề:** Active Learning for GCN-based Action Recognition
+*   **Tác giả:** Hichem Sahbi
+*   **Abstract:** Mặc dù GCNs đã thành công trong nhận dạng hành động dựa trên xương khớp, hiệu suất của chúng thường phụ thuộc vào lượng lớn dữ liệu được gán nhãn, vốn thường khan hiếm. Để giải quyết hạn chế này, các tác giả đề xuất một mô hình GCN hiệu quả nhãn mới. Công trình này đóng góp hai phần chính: (1) phát triển một hàm thu thập mới sử dụng chiến lược đối kháng để xác định một tập hợp nhỏ các ví dụ thông tin để gán nhãn, cân bằng tính đại diện, đa dạng và không chắc chắn; (2) giới thiệu kiến trúc GCN hai chiều và ổn định, tạo điều kiện ánh xạ hiệu quả hơn giữa không gian dữ liệu xung quanh và tiềm ẩn.
+*   **URL:** https://arxiv.org/pdf/2511.21625v1
+*   **Ngày xuất bản:** (Gợi ý từ Paper ID: 2511 -> Tháng 11 năm 2025, có thể là bản nháp/pre-print)
+*   **Graph Context:** Các khái niệm bao gồm Học đối kháng (Adversarial Learning), GCN hai chiều (Bidirectional GCNs), Mạng tích chập đồ thị (Graph Convolutional Networks - GCNs), Học tích cực (Active Learning), Nhận dạng hành động (Action Recognition).
+
+**3. Beyond Protein Language Models: An Agentic LLM Framework for Mechanistic Enzyme Design**
+*   **Tiêu đề:** Beyond Protein Language Models: An Agentic LLM Framework for Mechanistic Enzyme Design
+*   **Tác giả:** Simone Raugei, Peter Rice, Marcel Baer và nhiều tác giả khác.
+*   **Abstract:** Bài báo giới thiệu Genie-CAT, một hệ thống mô hình ngôn ngữ lớn (LLM) được tăng cường công cụ, được thiết kế để tăng tốc tạo ra giả thuyết khoa học trong thiết kế protein. Sử dụng metalloprotein làm ví dụ, Genie-CAT tích hợp bốn khả năng – suy luận dựa trên tài liệu thông qua tạo sinh tăng cường truy xuất (RAG), phân tích cấu trúc của các tệp Protein Data Bank, tính toán điện thế tĩnh điện và dự đoán bằng học máy các tính chất oxy hóa khử – vào một quy trình làm việc tác nhân thống nhất.
+*   **URL:** https://arxiv.org/pdf/2511.19423v1
+*   **Ngày xuất bản:** (Gợi ý từ Paper ID: 2511 -> Tháng 11 năm 2025, có thể là bản nháp/pre-print)
+*   **Graph Context:** Các khái niệm liên quan bao gồm Kỹ thuật enzyme (Enzyme Engineering), Quy trình làm việc tác nhân (Agentic Workflow), Học máy (Machine learning), Phân tích PDB (Protein Data Bank parsing), Sinh học tính toán (Computational Biology), Genie-CAT, Thiết kế enzyme (Enzyme Design), Tính toán điện thế tĩnh điện (Electrostatic potential calculations), Mô hình ngôn ngữ lớn (Large Language Model - LLM), Khám phá tính toán (Computational Discovery), Tạo sinh tăng cường truy xuất (Retrieval-Augmented Generation - RAG), Thiết kế protein (Protein Design), AI Agents, Tạo giả thuyết khoa học (Scientific Hypothesis Generation).
+
+**4. Multi-Agent Systems for Dataset Adaptation in Software Engineering: Capabilities, Limitations, and Future Directions**
+*   **Tiêu đề:** Multi-Agent Systems for Dataset Adaptation in Software Engineering: Capabilities, Limitations, and Future Directions
+*   **Tác giả:** Songqiang Chen, Jingyi Chen, Jiasi Shen và nhiều tác giả khác.
+*   **Abstract:** Tự động hóa việc thích ứng các artifact nghiên cứu kỹ thuật phần mềm (SE) trên các tập dữ liệu là cần thiết cho khả năng mở rộng và tái tạo, nhưng vẫn chưa được nghiên cứu rộng rãi. Những tiến bộ gần đây trong các hệ thống đa tác nhân dựa trên mô hình ngôn ngữ lớn (LLM), như chế độ tác nhân của GitHub Copilot, hứa hẹn tự động hóa các quy trình phát triển phức tạp thông qua suy luận phối hợp, tạo mã và tương tác công cụ. Bài báo này trình bày nghiên cứu thực nghiệm đầu tiên về cách các hệ thống đa tác nhân hiện đại hoạt động trong các tác vụ thích ứng tập dữ liệu.
+*   **URL:** https://arxiv.org/pdf/2511.21380v1
+*   **Ngày xuất bản:** (Gợi ý từ Paper ID: 2511 -> Tháng 11 năm 2025, có thể là bản nháp/pre-print)
+*   **Graph Context:** Các khái niệm liên quan bao gồm Mô hình ngôn ngữ lớn (Large Language Models), Hệ thống đa tác nhân (Multi-Agent Systems), GPT-4.1, Kỹ thuật phần mềm (Software Engineering), Thích ứng tập dữ liệu (Dataset Adaptation), Claude Sonnet 4, GitHub Copilot.
+
+**5. Text-to-SQL as Dual-State Reasoning: Integrating Adaptive Context and Progressive Generation**
+*   **Tiêu đề:** Text-to-SQL as Dual-State Reasoning: Integrating Adaptive Context and Progressive Generation
+*   **Tác giả:** Qibin Song, Ruichu Cai, Boyan Xu, Zhifeng Hao
+*   **Abstract:** Các phương pháp suy luận chia để trị gần đây, đặc biệt là những phương pháp dựa trên Chain-of-Thought (CoT), đã cải thiện đáng kể khả năng Text-to-SQL của các Mô hình ngôn ngữ lớn (LLM). Tuy nhiên, khi áp dụng cho các cơ sở dữ liệu doanh nghiệp phức tạp, các phương pháp này gặp khó khăn trong việc duy trì suy luận mạch lạc do khả năng ngữ cảnh hạn chế, liên kết lược đồ không đáng tin cậy và nền tảng yếu trong ngữ nghĩa cơ sở dữ liệu. Để khắc phục những vấn đề này, các tác giả giới thiệu DSR-SQL, một khung suy luận trạng thái kép (Dual-State Reasoning) mô hình hóa Text-to-SQL như một tương tác giữa trạng thái ngữ cảnh thích ứng và trạng thái tạo sinh tiến triển.
+*   **URL:** https://arxiv.org/pdf/2511.21402v1
+*   **Ngày xuất bản:** (Gợi ý từ Paper ID: 2511 -> Tháng 11 năm 2025, có thể là bản nháp/pre-print)
+*   **Graph Context:** Các khái niệm liên quan bao gồm Chain-of-Thought (CoT), Xử lý ngôn ngữ tự nhiên (Natural Language Processing), Mô hình ngôn ngữ lớn (Large Language Models - LLMs), DSR-SQL, Ngữ nghĩa cơ sở dữ liệu (Database Semantics), Text-to-SQL.
+
+>>> User Query: Find papers about reinforcement learning in robotics
+📊 [BM25] Loaded stats: 38 docs, avgdl=188.03
+🔌 Kết nối Milvus tại localhost:19530...
+🏗️ Đang kiểm tra/tạo index...
+🔌 [Neo4j] Kết nối thành công.
+🔍 Searching for: 'reinforcement learning in robotics' (alpha=0.6)...
+🕸️ Fetching graph context for 5 papers...
+<<< Agent Response: Đây là một số bài báo khoa học về học tăng cường (reinforcement learning) trong robot học (robotics):
+
+**1. DR Tulu: Reinforcement Learning with Evolving Rubrics for Deep Research**
+*   **Tiêu đề:** DR Tulu: Reinforcement Learning with Evolving Rubrics for Deep Research
+*   **Tác giả:** Shannon Zejiang Shen, Xinran Zhao, Rulin Shao và nhiều tác giả khác.
+*   **Abstract:** Các mô hình nghiên cứu sâu (deep research models) thực hiện nghiên cứu đa bước để tạo ra các câu trả lời dài, được gán nguồn tốt. Tuy nhiên, hầu hết các mô hình nghiên cứu sâu mở được đào tạo trên các tác vụ QA dạng ngắn dễ xác minh thông qua học tăng cường với phần thưởng có thể xác minh (RLVR), điều này không mở rộng cho các tác vụ dạng dài thực tế. Bài báo này giải quyết vấn đề này bằng Học tăng cường với các tiêu chí phát triển (Reinforcement Learning with Evolving Rubrics - RLER), trong đó xây dựng và duy trì các tiêu chí cùng phát triển với mô hình chính sách trong quá trình đào tạo; điều này cho phép các tiêu chí kết hợp thông tin mà mô hình mới khám phá và cung cấp phản hồi phân biệt, dựa trên chính sách.
+*   **URL:** https://arxiv.org/pdf/2511.19399v1
+*   **Ngày xuất bản:** (Gợi ý từ Paper ID: 2511 -> Tháng 11 năm 2025, có thể là bản nháp/pre-print)
+*   **Graph Context:** Các khái niệm liên quan bao gồm Học tăng cường với các tiêu chí phát triển (RLER), Học tăng cường (Reinforcement Learning), cơ sở hạ tầng tác nhân dựa trên MCP, Nghiên cứu sâu (Deep Research), Deep Research Tulu (DR Tulu-8B), Xử lý ngôn ngữ tự nhiên (Natural Language Processing). (Mặc dù tiêu đề không trực tiếp đề cập đến robotics, abstract có nhắc đến "reinforcement learning" - học tăng cường, một kỹ thuật quan trọng trong robotics.)
+
+**2. Learning Robust Social Strategies with Large Language Models**
+*   **Tiêu đề:** Learning Robust Social Strategies with Large Language Models
+*   **Tác giả:** Dereck Piche, Mohammed Muqeeth, Aaron Courville và nhiều tác giả khác.
+*   **Abstract:** Khi AI tác nhân ngày càng phổ biến, các tác nhân với các mục tiêu khác biệt và có thể mâu thuẫn sẽ tương tác theo những cách phức tạp. Các tương tác đa tác nhân này đặt ra một thách thức cơ bản, đặc biệt trong các tình huống khó xử về xã hội, nơi các động cơ cá nhân của tác nhân có thể làm suy yếu phúc lợi tập thể. Mặc dù học tăng cường (RL) đã hiệu quả trong việc căn chỉnh các mô hình ngôn ngữ lớn (LLM) trong chế độ tác nhân đơn, các kết quả mạng nhỏ trước đây cho thấy RL tiêu chuẩn trong các thiết lập đa tác nhân thường hội tụ về các chính sách tự lợi, gian lận.
+*   **URL:** https://arxiv.org/pdf/2511.19405v1
+*   **Ngày xuất bản:** (Gợi ý từ Paper ID: 2511 -> Tháng 11 năm 2025, có thể là bản nháp/pre-print)
+*   **Graph Context:** Các khái niệm liên quan bao gồm Mô hình ngôn ngữ lớn (Large Language Models), Học tăng cường (Reinforcement Learning), Căn chỉnh lợi thế (Advantage Alignment), Lý thuyết trò chơi (Game Theory), Tình huống khó xử về xã hội (Social Dilemmas), Hệ thống đa tác nhân (Multi-Agent Systems). (Tương tự như trên, bài báo này tập trung vào học tăng cường trong các hệ thống đa tác nhân, có thể áp dụng cho robotics.)
+
+**3. LLM-Driven Stationarity-Aware Expert Demonstrations for Multi-Agent Reinforcement Learning in Mobile Systems**
+*   **Tiêu đề:** LLM-Driven Stationarity-Aware Expert Demonstrations for Multi-Agent Reinforcement Learning in Mobile Systems
+*   **Tác giả:** Xiuxian Guan, Yue Gao, Zihan Fang và nhiều tác giả khác.
+*   **Abstract:** Học tăng cường đa tác nhân (MARL) ngày càng được áp dụng trong nhiều ứng dụng thực tế. Mặc dù MARL cho phép triển khai phi tập trung trên các thiết bị biên có tài nguyên hạn chế, nó phải chịu sự không ổn định nghiêm trọng do các cập nhật đồng bộ của các chính sách tác nhân. Sự không ổn định này dẫn đến việc đào tạo không ổn định và hội tụ chính sách kém, đặc biệt khi số lượng tác nhân tăng lên. Trong bài báo này, chúng tôi đề xuất RELED, một khung MARL có thể mở rộng tích hợp các minh họa chuyên gia do mô hình ngôn ngữ lớn (LLM) điều khiển với khám phá tác nhân tự trị.
+*   **URL:** https://arxiv.org/pdf/2511.19368v1
+*   **Ngày xuất bản:** (Gợi ý từ Paper ID: 2511 -> Tháng 11 năm 2025, có thể là bản nháp/pre-print)
+*   **Graph Context:** Các khái niệm liên quan bao gồm OpenStreetMap, LLM, Mô hình ngôn ngữ lớn (Large Language Models), MARL, Học tăng cường đa tác nhân (Multi-Agent Reinforcement Learning), Hệ thống di động (Mobile Systems). (Đây là một bài báo rõ ràng hơn về học tăng cường đa tác nhân và có đề cập đến "hệ thống di động" - mobile systems, có thể bao gồm robot di động.)
+
+**4. Model-Based Policy Adaptation for Closed-Loop End-to-End Autonomous Driving**
+*   **Tiêu đề:** Model-Based Policy Adaptation for Closed-Loop End-to-End Autonomous Driving
+*   **Tác giả:** Ding Zhao, Haohong Lin, Jiajun Wu và nhiều tác giả khác.
+*   **Abstract:** Các mô hình lái xe tự hành từ đầu đến cuối (E2E) đã chứng minh hiệu suất mạnh mẽ trong đánh giá vòng lặp mở nhưng thường gặp phải lỗi cascading và khả năng tổng quát hóa kém trong cài đặt vòng lặp kín. Để giải quyết khoảng cách này, chúng tôi đề xuất Thích ứng chính sách dựa trên mô hình (Model-based Policy Adaptation - MPA), một khung tổng quát giúp tăng cường tính mạnh mẽ và an toàn của các tác nhân lái xe E2E được đào tạo trước trong quá trình triển khai.
+*   **URL:** https://arxiv.org/pdf/2511.21584v1
+*   **Ngày xuất bản:** (Gợi ý từ Paper ID: 2511 -> Tháng 11 năm 2025, có thể là bản nháp/pre-print)
+*   **Graph Context:** Các khái niệm liên quan bao gồm Mô hình khuếch tán (Diffusion Models), Lái xe tự hành (Autonomous Driving), Q-Learning, Học tăng cường (Reinforcement Learning), Mô hình từ đầu đến cuối (End-to-End Models), Học tăng cường dựa trên mô hình (Model-Based Reinforcement Learning). (Bài báo này tập trung vào lái xe tự hành, một lĩnh vực ứng dụng quan trọng của robotics, và sử dụng học tăng cường.)
+
+**5. Robotic chip-scale nanofabrication for superior consistency**
+*   **Tiêu đề:** Robotic chip-scale nanofabrication for superior consistency
+*   **Tác giả:** Samuel Gyger, Amir H. Safavi-Naeini, Erik Szakiel và nhiều tác giả khác.
+*   **Abstract:** Không giống như tự động hóa cứng nhắc, khối lượng lớn trong công nghiệp, nghiên cứu học thuật đòi hỏi sự linh hoạt trong quy trình mà trong lịch sử đã dựa vào các hoạt động thủ công biến đổi. Điều này cản trở việc chế tạo các thiết bị tiên tiến, phức tạp. Chúng tôi đề xuất giải quyết khoảng cách này bằng cách tự động hóa các tác vụ khối lượng thấp, rủi ro cao này bằng cách sử dụng cánh tay robot để cải thiện kiểm soát và tính nhất quán của quy trình.
+*   **URL:** https://arxiv.org/pdf/2511.19432v1
+*   **Ngày xuất bản:** (Gợi ý từ Paper ID: 2511 -> Tháng 11 năm 2025, có thể là bản nháp/pre-print)
+*   **Graph Context:** Các khái niệm liên quan bao gồm Thiết bị kết nối Josephson (Josephson junction devices), Chế tạo nano (Nanofabrication), Robot học (Robotics), Tự động hóa (Automation), Cánh tay robot (Robotic arm). (Bài báo này trực tiếp đề cập đến ứng dụng của robot trong chế tạo nano, tuy nhiên abstract không đề cập rõ ràng đến "reinforcement learning" mà tập trung vào tự động hóa bằng robot.)

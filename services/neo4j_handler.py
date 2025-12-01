@@ -161,7 +161,7 @@ class Neo4jHandler:
         WHERE NOT related.id IN $paper_ids
         WITH p, concepts, authors, collect(distinct related.title)[..3] as related_papers
         
-        RETURN p.id as paper_id, concepts, authors, related_papers
+        RETURN p.id as paper_id, p.summary as summary, concepts, authors, related_papers
         """
         
         context = {}
@@ -170,6 +170,7 @@ class Neo4jHandler:
                 result = session.run(query, paper_ids=paper_ids)
                 for record in result:
                     context[record["paper_id"]] = {
+                        "summary": record["summary"],
                         "concepts": record["concepts"],
                         "authors": record["authors"],
                         "related_papers_titles": record["related_papers"]

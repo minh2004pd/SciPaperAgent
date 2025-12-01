@@ -2,7 +2,7 @@ import sys
 import os
 
 # Add project root to path
-sys.path.append(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from services.search_service import SearchService
 
@@ -31,6 +31,8 @@ def main():
                 context = res.get("graph_context", {})
                 if context:
                     print("🕸️  Graph Context:")
+                    if context.get("summary"):
+                        print(f"   - Summary: {context['summary'][:100]}...")
                     if context.get("concepts"):
                         print(f"   - Concepts: {', '.join(context['concepts'][:5])}")
                     if context.get("authors"):

@@ -33,7 +33,7 @@ while [ "$current_date_sec" -le "$end_date_sec" ]; do
     
     # Gọi python main.py với tham số --date
     # Sử dụng uv run để đảm bảo môi trường python đúng
-    uv run python main.py --date "$current_date_str" --max-papers 3
+    uv run python main_sync_data.py --date "$current_date_str" --max-papers 3
     
     # Kiểm tra exit code
     if [ $? -ne 0 ]; then
