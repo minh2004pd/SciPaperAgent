@@ -8,7 +8,7 @@ from google.adk.runners import Runner
 from google.genai import types # For creating message Content/Parts
 from utils.agent_call_utils import call_agent_async
 from dotenv import load_dotenv
-from agents.arxiv_agent import root_agent
+from agents.arxiv_agent import Messenger_Agent
 from utils.runner_utils import create_runner, create_session, call_agent_async, run_paper_qa_system
 load_dotenv()  # Load environment variables from .env file
 
@@ -32,11 +32,11 @@ async def main():
     # print(f"Response: {response}")  
       
     # Method 2: Using individual functions for more control  
-    runner = await create_runner()  
+    runner = await create_runner(agent=sequential_workflow)  
     session_id = await create_session(runner, user_id="researcher")  
       
     questions = [  
-        "Giải thích về Qwen3-VL Technical Report",  
+        "Giải thích về Qwen3-VL",  
         "Find papers about reinforcement learning in robotics"  
     ]  
       

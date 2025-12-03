@@ -64,3 +64,29 @@ class ArxivFetcher:
         except Exception as e:
             print(f"❌ [Arxiv Error] Lỗi khi lấy dữ liệu: {e}")
             return []
+
+    def fetch_paper_by_id(self, paper_id: str) -> ArxivPaper:
+        """
+        Lấy thông tin chi tiết của một bài báo theo ID.
+        """
+        try:
+            search = arxiv.Search(id_list=[paper_id])
+            r = next(self.client.results(search))
+            
+            clean_summary = r.summary.replace("\n", " ").strip()
+            
+            return ArxivPaper(
+                paper_id=r.entry_id.split('/')[-1],
+                title=r.title.replace("\n", " "),
+                summary=clean_summary,
+                authors=[a.name for a in r.authors],
+                categories=r.categories,
+                pdf_url=r.pdf_url,
+                published_at=r.published
+            )
+        except StopIteration:
+            print(f"❌ [Arxiv] Không tìm thấy bài báo với ID: {paper_id}")
+            return None
+        except Exception as e:
+            print(f"❌ [Arxiv Error] Lỗi khi lấy bài báo {paper_id}: {e}")
+            return None

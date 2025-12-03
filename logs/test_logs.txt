@@ -1,9 +1,19 @@
 Agent name: weather_agent ------ Using model: gemini-2.5-flash
 
->>> User Query: Giải thích về Qwen3-VL Technical Report
-<<< Agent Response: Để giải thích về "Qwen3-VL Technical Report", tôi cần truy cập vào nội dung của báo cáo hoặc các kết quả tìm kiếm liên quan (state['search_results']). Hiện tại, tôi không có thông tin cụ thể về báo cáo này.
+>>> User Query: Giải thích về Qwen3-VL
+📊 [BM25] Loaded stats: 38 docs, avgdl=188.03
+🔌 Kết nối Milvus tại localhost:19530...
+🏗️ Đang kiểm tra/tạo index...
+🔌 [Neo4j] Kết nối thành công.
+🔍 Searching for: 'Qwen3-VL' (alpha=0.6)...
+🕸️ Fetching graph context for 5 papers...
+<<< Agent Response: Đây là kết quả tìm kiếm các bài báo khoa học về Qwen3-VL:
 
-Vui lòng cung cấp các abstract/thông tin từ các bài báo đã tìm được (state['search_results']) để tôi có thể tiến hành phân tích và tổng hợp câu trả lời theo yêu cầu.
+*   **Tiêu đề paper**: Qwen3-VL Technical Report
+*   **Tác giả**: Mingkun Yang, Hang Zhang, Sibo Song, Binyuan Hui, Dunjie Lu, Kaixin Li, Bowen Yu, Fei Huang, Chenxu Lv, Pengfei Wang, Shuai Bai, Qidong Huang, Zhibo Yang, Jin Xu, Jingren Zhou, Xingzhang Ren, Fei Zhang, Junyang Lin, Lianghao Deng, Jianxin Yang, Yuxuan Cai, Yiheng Xu, Zhaohai Li, Keqin Chen, Chang Gao, Wenbin Ge, Lingchen Meng, Jianhong Tu, Yuxuan Wang, Bo Zheng, Xi Zhang, Humen Zhong, Chunjiang Ge, Jie Huang, Peng Wang, Jing Zhou, Zicheng Lin, Shutong Jiang, Rui Men, Tianbao Xie, Zesen Cheng, Jianqiang Wan, Yang Liu, Ruizhe Chen, Zhifang Guo, Mei Li, Dayiheng Liu, Haiyang Xu, Mingsheng Li, An Yang, Yuchong Sun, Jiawei Liu, Xionghui Chen, Qiuyue Wang, Shixuan Liu, Ke Zhu, Wei Ding, Xuancheng Ren, Fan Zhou, Xuejing Liu, Yuanzhi Zhu, Ruilin Luo, Jun Tang, Chenglong Liu
+*   **Năm xuất bản**: 2025
+*   **Abstract/summary ngắn gọn**: Qwen3-VL là mô hình ngôn ngữ thị giác tiên tiến nhất trong chuỗi Qwen, đạt hiệu suất vượt trội trên nhiều tiêu chuẩn đa phương thức. Nó hỗ trợ các ngữ cảnh xen kẽ lên đến 256K tokens, tích hợp liền mạch văn bản, hình ảnh và video. Mô hình này bao gồm cả các biến thể dày đặc (2B/4B/8B/32B) và các biến thể Mixture-of-Experts (30B-A3B/235B-A22B) để đáp ứng các yêu cầu về độ trễ và chất lượng khác nhau. Qwen3-VL cung cấp ba trụ cột chính: (i) hiểu văn bản thuần túy mạnh mẽ hơn đáng kể, vượt qua các mô hình chỉ văn bản tương đương trong một số trường hợp; (ii) khả năng hiểu ngữ cảnh dài mạnh mẽ với cửa sổ 256K-token gốc cho cả văn bản và đầu vào đa phương thức xen kẽ, cho phép duy trì, truy xuất và tham chiếu chéo trung thực trên các tài liệu và video dài; và (iii) suy luận đa phương thức nâng cao trên các tác vụ hình ảnh đơn, đa hình ảnh và video, thể hiện hiệu suất hàng đầu trên các đánh giá toàn diện như MMMU và các tiêu chuẩn toán học trực quan (ví dụ: MathVista và MathVision). Về kiến trúc, mô hình giới thiệu ba nâng cấp chính: (i) interleaved-MRoPE được cải tiến để mô hình hóa không gian-thời gian mạnh mẽ hơn trên hình ảnh và video; (ii) tích hợp DeepStack, sử dụng hiệu quả các tính năng ViT đa cấp để thắt chặt sự liên kết giữa thị giác và ngôn ngữ; và (iii) căn chỉnh thời gian dựa trên văn bản cho video, phát triển từ T-RoPE sang căn chỉnh dấu thời gian văn bản rõ ràng để định vị thời gian chính xác hơn. Dưới các hạn chế về ngân sách token và độ trễ tương đương, Qwen3-VL đạt hiệu suất vượt trội trong cả kiến trúc dày đặc và Mixture-of-Experts (MoE). Chúng tôi hình dung Qwen3-VL sẽ đóng vai trò là một công cụ nền tảng cho suy luận dựa trên hình ảnh, ra quyết định theo tác nhân và thông minh mã đa phương thức trong các quy trình làm việc thực tế.
+*   **Link hoặc DOI**: https://arxiv.org/pdf/2511.21631v1
 
 >>> User Query: Find papers about reinforcement learning in robotics
 📊 [BM25] Loaded stats: 38 docs, avgdl=188.03
@@ -12,49 +22,3 @@ Vui lòng cung cấp các abstract/thông tin từ các bài báo đã tìm đư
 🔌 [Neo4j] Kết nối thành công.
 🔍 Searching for: 'reinforcement learning in robotics' (alpha=0.6)...
 🕸️ Fetching graph context for 5 papers...
-<<< Agent Response: Dưới đây là một số bài báo về học tăng cường trong robotics:
-
-**1. DR Tulu: Reinforcement Learning with Evolving Rubrics for Deep Research**
-*   **Tác giả:** Shannon Zejiang Shen, Xinran Zhao, Rulin Shao, Pang Wei Koh, Wen-tau Yih, Hannaneh Hajishirzi, Tongshuang Wu, Molly Park, Hamish Ivison, Sewon Min, Luke Zettlemoyer, David Sontag, Samuel G. Finlayson, Pradeep Dasigi, Akari Asai, Jingming Zhuo, Yoon Kim, Luca Soldaini, Tyler Murray, Varsha Kishore, Faeze Brahman
-*   **Abstract:** Các mô hình nghiên cứu sâu thực hiện nghiên cứu nhiều bước để tạo ra các câu trả lời dài, được gán nguồn rõ ràng. Tuy nhiên, hầu hết các mô hình nghiên cứu sâu mở được đào tạo trên các tác vụ QA dạng ngắn, dễ xác minh thông qua học tăng cường với phần thưởng có thể xác minh (RLVR), điều này không mở rộng cho các tác vụ dạng dài thực tế. Chúng tôi giải quyết vấn đề này bằng Học tăng cường với các tiêu chí phát triển (RLER), trong đó chúng tôi xây dựng và duy trì các tiêu chí cùng phát triển với mô hình chính sách trong quá trình đào tạo; điều này cho phép các tiêu chí kết hợp thông tin mà mô hình mới khám phá và cung cấp phản hồi phân biệt, theo chính sách. Sử dụng RLER, chúng tôi phát triển Deep Research Tulu (DR Tulu-8B), mô hình mở đầu tiên được đào tạo trực tiếp cho nghiên cứu sâu, dạng dài, không giới hạn. Trên bốn tiêu chuẩn nghiên cứu sâu, dạng dài trong khoa học, chăm sóc sức khỏe và các lĩnh vực chung, DR Tulu vượt trội đáng kể so với các mô hình nghiên cứu sâu mở hiện có, và sánh ngang hoặc vượt qua các hệ thống nghiên cứu sâu độc quyền, đồng thời nhỏ hơn và rẻ hơn đáng kể trên mỗi truy vấn. Để tạo điều kiện cho nghiên cứu trong tương lai, chúng tôi phát hành tất cả dữ liệu, mô hình và mã, bao gồm cả cơ sở hạ tầng tác nhân dựa trên MCP mới của chúng tôi cho các hệ thống nghiên cứu sâu.
-*   **URL:** https://arxiv.org/pdf/2511.19399v1
-*   **Ngày xuất bản:** 2025-11
-*   **Graph context:**
-    *   **Khái niệm:** Reinforcement Learning with Evolving Rubrics (RLER), Reinforcement Learning, MCP-based agent infrastructure, Deep Research, Deep Research Tulu (DR Tulu-8B), Natural Language Processing
-    *   **Các bài báo liên quan:** BAMAS: Structuring Budget-Aware Multi-Agent Systems, Aligning LLMs Toward Multi-Turn Conversational Outcomes Using Iterative PPO, SLMFix: Leveraging Small Language Models for Error Fixing with Reinforcement Learning
-
-**2. Learning Robust Social Strategies with Large Language Models**
-*   **Tác giả:** Dereck Piche, Mohammed Muqeeth, Aaron Courville, Juan Duque, Milad Aghajohari, Michael Noukhovitch
-*   **Abstract:** Khi AI tác nhân trở nên phổ biến hơn, các tác nhân với các mục tiêu riêng biệt và có thể xung đột sẽ tương tác theo những cách phức tạp. Những tương tác đa tác nhân này đặt ra một thách thức cơ bản, đặc biệt trong các tình huống khó xử về xã hội, nơi các động cơ cá nhân của tác nhân có thể làm suy yếu phúc lợi tập thể. Trong khi học tăng cường (RL) đã có hiệu quả trong việc căn chỉnh các mô hình ngôn ngữ lớn (LLM) trong chế độ đơn tác nhân, các kết quả mạng nhỏ trước đây cho thấy RL tiêu chuẩn trong cài đặt đa tác nhân thường hội tụ về các chính sách tự tư lợi, phản bội. Chúng tôi chỉ ra cùng một hiệu ứng trong LLM: mặc dù có các ưu tiên hợp tác, các tác nhân LLM được đào tạo bằng RL phát triển hành vi cơ hội có thể khai thác ngay cả các mô hình mã nguồn đóng tiên tiến. Để giải quyết xu hướng này của RL hội tụ về các trạng thái cân bằng kém, chúng tôi điều chỉnh một thuật toán nhận thức đối thủ gần đây, Advantage Alignment, để tinh chỉnh LLM hướng tới hợp tác đa tác nhân và không thể khai thác. Sau đó, chúng tôi giới thiệu một cơ sở so sánh tương đối theo nhóm giúp đơn giản hóa việc tính toán lợi thế trong các trò chơi lặp đi lặp lại, cho phép đào tạo đa tác nhân ở quy mô LLM. Chúng tôi cũng đóng góp một môi trường khó xử về xã hội mới, Trust and Split, yêu cầu giao tiếp bằng ngôn ngữ tự nhiên để đạt được phúc lợi tập thể cao. Trên một loạt các tình huống khó xử về xã hội, các chính sách được học với Advantage Alignment đạt được lợi ích tập thể cao hơn trong khi vẫn mạnh mẽ chống lại sự khai thác của các tác nhân tham lam.
-*   **URL:** https://arxiv.org/pdf/2511.19405v1
-*   **Ngày xuất bản:** 2025-11
-*   **Graph context:**
-    *   **Khái niệm:** Large Language Models, Reinforcement Learning, Advantage Alignment, Game Theory, Social Dilemmas, Multi-Agent Systems, Reinforcement Learning (RL), Large Language Models (LLMs)
-    *   **Các bài báo liên quan:** Multi-Agent Systems for Dataset Adaptation in Software Engineering: Capabilities, Limitations, and Future Directions, Self-Transparency Failures in Expert-Persona LLMs: A Large-Scale Behavioral Audit, BAMAS: Structuring Budget-Aware Multi-Agent Systems
-
-**3. LLM-Driven Stationarity-Aware Expert Demonstrations for Multi-Agent Reinforcement Learning in Mobile Systems**
-*   **Tác giả:** Xiuxian Guan, Yue Gao, Zihan Fang, Heming Cui, Haotian Meng, Guangyu Wu, Ji-Zhe Zhou, Tianyang Duan, Jun Luo, Xia Du, Zheng Lin, Zongyuan Zhang, Songxiao Guo
-*   **Abstract:** Học tăng cường đa tác nhân (MARL) ngày càng được áp dụng trong nhiều ứng dụng thực tế. Mặc dù MARL cho phép triển khai phi tập trung trên các thiết bị biên có tài nguyên hạn chế, nó gặp phải tình trạng không ổn định nghiêm trọng do các bản cập nhật đồng bộ của các chính sách tác nhân. Tình trạng không ổn định này dẫn đến đào tạo không ổn định và hội tụ chính sách kém, đặc biệt khi số lượng tác nhân tăng lên. Trong bài viết này, chúng tôi đề xuất RELED, một khung MARL có khả năng mở rộng tích hợp các minh họa của chuyên gia do mô hình ngôn ngữ lớn (LLM) điều khiển với khám phá tác nhân tự trị. RELED kết hợp một mô-đun Minh họa chuyên gia nhận biết tính ổn định, tận dụng các giới hạn không ổn định lý thuyết để nâng cao chất lượng các quỹ đạo chuyên gia do LLM tạo ra, từ đó cung cấp các mẫu phần thưởng cao và đào tạo ổn định cho mỗi tác nhân. Hơn nữa, một mô-đun Tối ưu hóa chính sách chuyên gia-tác nhân lai cân bằng thích ứng việc học của mỗi tác nhân từ cả quỹ đạo do chuyên gia tạo ra và quỹ đạo do tác nhân tạo ra, tăng tốc hội tụ chính sách và cải thiện khả năng tổng quát hóa. Các thử nghiệm rộng rãi với các mạng lưới thành phố thực dựa trên OpenStreetMap chứng minh rằng RELED đạt được hiệu suất vượt trội so với các phương pháp MARL tiên tiến.
-*   **URL:** https://arxiv.org/pdf/2511.19368v1
-*   **Ngày xuất bản:** 2025-11
-*   **Graph context:**
-    *   **Khái niệm:** OpenStreetMap, LLM, Large Language Models, MARL, Multi-Agent Reinforcement Learning, Mobile Systems
-    *   **Các bài báo liên quan:** Multi-Agent Systems for Dataset Adaptation in Software Engineering: Capabilities, Limitations, and Future Directions, Self-Transparency Failures in Expert-Persona LLMs: A Large-Scale Behavioral Audit, BAMAS: Structuring Budget-Aware Multi-Agent Systems
-
-**4. Model-Based Policy Adaptation for Closed-Loop End-to-End Autonomous Driving**
-*   **Tác giả:** Ding Zhao, Haohong Lin, Jiajun Wu, Wenhao Ding, Yunzhi Zhang
-*   **Abstract:** Các mô hình lái xe tự hành từ đầu đến cuối (E2E) đã chứng tỏ hiệu suất mạnh mẽ trong các đánh giá vòng lặp mở nhưng thường gặp phải các lỗi phân tầng và khả năng tổng quát hóa kém trong các cài đặt vòng lặp đóng. Để giải quyết khoảng cách này, chúng tôi đề xuất Model-based Policy Adaptation (MPA), một khung tổng quát giúp tăng cường tính mạnh mẽ và an toàn của các tác nhân lái xe E2E đã được đào tạo trước trong quá trình triển khai. MPA đầu tiên tạo ra các quỹ đạo phản thực đa dạng bằng cách sử dụng một công cụ mô phỏng nhất quán về mặt hình học, cho phép tác nhân tiếp xúc với các kịch bản ngoài tập dữ liệu gốc. Dựa trên dữ liệu được tạo ra này, MPA đào tạo một bộ điều chỉnh chính sách dựa trên khuếch tán để tinh chỉnh các dự đoán của chính sách cơ sở và một mô hình giá trị Q nhiều bước để đánh giá các kết quả dài hạn. Tại thời điểm suy luận, bộ điều chỉnh đề xuất nhiều ứng cử viên quỹ đạo, và mô hình giá trị Q chọn quỹ đạo có tiện ích dự kiến cao nhất. Các thử nghiệm trên tiêu chuẩn nuScenes bằng cách sử dụng một trình mô phỏng vòng lặp đóng chân thực cho thấy MPA cải thiện đáng kể hiệu suất trên các kịch bản trong miền, ngoài miền và an toàn quan trọng. Chúng tôi tiếp tục điều tra cách quy mô dữ liệu phản thực và các chiến lược hướng dẫn thời gian suy luận ảnh hưởng đến hiệu quả tổng thể.
-*   **URL:** https://arxiv.org/pdf/2511.21584v1
-*   **Ngày xuất bản:** 2025-11
-*   **Graph context:**
-    *   **Khái niệm:** Diffusion Models, Autonomous Driving, Q-Learning, Reinforcement Learning, End-to-End Models, Model-Based Reinforcement Learning
-    *   **Các bài báo liên quan:** BAMAS: Structuring Budget-Aware Multi-Agent Systems, Aligning LLMs Toward Multi-Turn Conversational Outcomes Using Iterative PPO, SLMFix: Leveraging Small Language Models for Error Fixing with Reinforcement Learning
-
-**5. Robotic chip-scale nanofabrication for superior consistency**
-*   **Tác giả:** Samuel Gyger, Amir H. Safavi-Naeini, Erik Szakiel, Wenyan Guan, Felix M. Mayor
-*   **Abstract:** Không giống như tự động hóa cứng nhắc, khối lượng lớn được tìm thấy trong công nghiệp, nghiên cứu học thuật đòi hỏi tính linh hoạt trong quy trình mà trong lịch sử đã dựa vào các hoạt động thủ công biến đổi. Điều này cản trở việc chế tạo các thiết bị tiên tiến, phức tạp. Chúng tôi đề xuất giải quyết khoảng cách này bằng cách tự động hóa các tác vụ khối lượng thấp, rủi ro cao này bằng cách sử dụng một cánh tay robot để cải thiện kiểm soát và tính nhất quán của quy trình. Như một bằng chứng khái niệm, chúng tôi triển khai hệ thống này để phát triển chất cản quang của các thiết bị tiếp xúc Josephson. Một so sánh thống kê về khả năng lặp lại của quy trình cho thấy quy trình robot đạt được độ lệch điện trở giữa các chip gần 2%, cải thiện đáng kể so với độ lệch ~7% được quan sát từ các nhà điều hành con người, xác nhận robot là một giải pháp để loại bỏ sự thay đổi phụ thuộc vào người vận hành và là một con đường hướng tới tính nhất quán cấp công nghiệp trong môi trường nghiên cứu.
-*   **URL:** https://arxiv.org/pdf/2511.19432v1
-*   **Ngày xuất bản:** 2025-11
-*   **Graph context:**
-    *   **Khái niệm:** Josephson junction devices, Nanofabrication, Robotics, Automation, Robotic arm
-    *   **Các bài báo liên quan:** Cook and Clean Together: Teaching Embodied Agents for Parallel Task Execution

@@ -73,7 +73,7 @@ services:
       # Địa chỉ Milvus trong mạng nội bộ Docker
       MILVUS_URL: milvus-standalone:19530
     ports:
-      - "8000:3000" # Truy cập Attu qua localhost:8000
+      - "8080:3000" # Truy cập Attu qua localhost:8080
     depends_on:
       - "milvus"
     networks:

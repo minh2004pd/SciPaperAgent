@@ -4,13 +4,15 @@ from google.adk.runners import InMemoryRunner
 from google.adk.sessions import InMemorySessionService  
 from google.genai import types  
 from google.adk.agents.run_config import RunConfig  
-from agents.arxiv_agent import root_agent
-
 async def create_runner(  
-    agent=root_agent,  
+    agent=None,  
     app_name: str = "paper_qa_app"  
 ) -> InMemoryRunner:  
-    """Create and configure an InMemoryRunner for the agent."""  
+    """Create and configure an InMemoryRunner for the agent."""
+    if agent is None:
+        from agents.arxiv_agent import Messenger_Agent
+        agent = Messenger_Agent
+        
     return InMemoryRunner(  
         agent=agent,  
         app_name=app_name,  
@@ -30,7 +32,7 @@ async def create_session(
     )  
     return session.id 
 
-async def call_agent_async(query: str, runner, user_id, session_id):  
+async def call_agent_async(runner, user_id, session_id, query: str):  
     """Sends a query to the agent and prints the final response."""  
     print(f"\n>>> User Query: {query}")  
   
@@ -54,7 +56,7 @@ async def call_agent_async(query: str, runner, user_id, session_id):
             elif event.actions and event.actions.escalate:  
                 # Handle potential errors/escalations  
                 final_response_text = f"Agent escalated: {event.error_message or 'No specific message.'}"  
-            break  # Stop processing events once the final response is found  
+            # break  # Stop processing events once the final response is found  
   
     print(f"<<< Agent Response: {final_response_text}")  
     return final_response_text 
@@ -68,5 +70,5 @@ async def run_paper_qa_system(prompt: str) -> str:
         runner=runner,  
         user_id="user_1",  
         session_id=session_id,  
-        prompt=prompt  
+        query=prompt  
     )  

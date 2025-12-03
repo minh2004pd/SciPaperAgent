@@ -10,7 +10,7 @@ class Config:
     # Model config
     # text-embedding-004 là model mới nhất, 768 chiều
     GOOGLE_EMBEDDING_MODEL = "models/text-embedding-004" 
-    GOOGLE_CHAT_MODEL = "gemini-2.0-flash" # Gemini 2.0 Flash (experimental)
+    GOOGLE_CHAT_MODEL = "gemini-2.5-flash" # Gemini 2.5 Flash (experimental)
 
     # --- Database ---
     NEO4J_URI = os.getenv("NEO4J_URI", "bolt://localhost:7687")
@@ -23,3 +23,8 @@ class Config:
     
     # LƯU Ý QUAN TRỌNG: Google Embedding dimension là 768
     EMBEDDING_DIM = 768
+
+    # Facebook Messenger
+    PAGE_ACCESS_TOKEN = os.getenv("PAGE_ACCESS_TOKEN", "default_token")
+    VERIFY_TOKEN = os.getenv("VERIFY_TOKEN", "default_verify_token")
+    PAGE_ID = os.getenv("PAGE_ID", "925911917275477")  # ID của Fanpage bạn

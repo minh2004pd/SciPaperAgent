@@ -11,7 +11,7 @@ def search_papers(query: str, top_k: int = 5, alpha: float = 0.6) -> List[Dict[s
       
     Returns:  
         Danh sách papers với thông tin chi tiết và graph context  
-    """  
+    """
     search_service = SearchService()  
     try:  
         results = search_service.search(query, top_k=top_k, alpha=alpha)  
